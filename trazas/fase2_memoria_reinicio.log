@@ -1,0 +1,35 @@
+10:15:38 | [thread=demo-j07 | pid=4928] Usuario: Si la semana que viene le bajamos la carga un 30 %, ¿cómo quedarían el ACWR y el strain?
+10:15:38 |     memoria: checkpoint con 2 mensajes y 2 aportes (último turno 1)
+10:15:38 | === Turno 2 ===
+10:15:39 | [supervisor] paso 1 -> analista
+10:15:39 |     evaluación: La pregunta actual plantea un escenario hipotético sobre qué pasaría si se reduce la carga un 30% la semana siguiente para el jugador J07. Ya tenemos la evidencia teórica y los cálculos históricos recientes en los aportes del turno anterior, por lo que no hace falta buscar papers nuevos. Correspo...
+10:15:39 |     instrucción: Utilizá los datos del archivo cargas_j07.csv y calculá un escenario de proyección para la próxima semana aplicando una reducción del 30% en la carga. Informá cómo quedarían el ACWR y el strain proyectados para dicha semana.
+10:15:39 | [analista] empieza: recibe SOLO la instrucción del supervisor (223 caracteres, sin el historial)
+10:16:16 | [analista] terminó. Herramientas usadas:
+10:16:16 |     -> validar_registro({"archivo": "cargas_j07.csv"}) = ok
+10:16:16 |        {"archivo": "cargas_j07.csv", "filas_totales": 28, "filas_validas": 27, "filas_invalidas": [{"linea": 11, "fila": {"fecha": "2026-11-25", "sesion": "regenerativo", "rpe": "30", "minutos": "45"}, "errores": ["rpe: Inpu...
+10:16:16 |     -> proyectar_semana({"factor": 0.7, "archivo": "cargas_j07.csv"}) = ok
+10:16:16 |        {"archivo": "cargas_j07.csv", "supuesto": "la semana del 2026-12-14 al 2026-12-20 repite la última semana x 0.7", "actual": {"semana": {"desde": "2026-12-07", "hasta": "2026-12-13", "carga_total_ua": 3455.0, "carga_me...
+10:16:16 |     estado del aporte: ok | fuentes: - | 36.6 s
+10:16:16 |     resultado: DATOS: - Archivo: cargas_j07.csv - Período analizado: 2026-11-16 al 2026-12-13 - Filas excluidas: 1 fila (Línea 11: fecha 2026-11-25, sesión: regenerativo, RPE: 30 (inválido por superar el rango 0-10), minutos: 45) - Días sin registro: 2026-11-25 RESULTADOS: - Semana Actual (2026-12-07 al 2026-12-13): * Carga total: 3.455 UA * Monotonía: 2,43 * Strain: 8.405,9 UA * Carga aguda (7 días): 3.455 U...
+10:16:17 | [supervisor] paso 2 -> FINALIZAR
+10:16:17 |     evaluación: El analista utilizó la herramienta proyectar_semana con estado ok para el archivo cargas_j07.csv, aplicando una reducción del 30% (-0.3 o factor 0.7) y calculando correctamente el ACWR y el strain proyectados para la semana siguiente. Se informa el período analizado y las filas excluidas.
+10:16:34 | [sintetizador] respuesta final:
+Si la semana que viene reducís la carga un 30 % (llevándola a 2.418,5 UA), los valores proyectados en comparación con la actualidad quedan de la siguiente manera:
+
+* **ACWR (promedios móviles):** Pasa de **1,43** a **0,97**.
+* **ACWR (EWMA):** Pasa de **1,15** a **0,94**. *(Nota: la biblioteca indica que los promedios móviles ponderados exponencialmente asignan mayor peso a los valores más recientes [rossi-2018 pp.4-5], y se advierte que con 28 días de datos el EWMA crónico todavía no se estabiliza, por lo que debe tomarse como referencia).*
+* **Strain:** Pasa de **8.405,9 UA** a **5.884,1 UA** (la monotonía se mantiene en 2,43).
+
+**Limitaciones y advertencias del registro:**
+* Se excluyó 1 fila del análisis (correspondiente al 2026-11-25) por registrar un RPE de 30, superando el rango válido de 0 a 10; esta cuenta como carga 0.
+* Existe 1 día sin registro en esa misma fecha.
+
+Fuentes: schneider-2018 p.12, rossi-2018 pp.4-5.
+
+VERIFICACIONES
+  [PASA] es otro proceso (reinicio real) (pid fase 1 = 21160, pid fase 2 = 4928)
+  [PASA] encontró el checkpoint del thread (2 mensajes, 2 aportes, turno 1)
+  [PASA] recuperó el archivo del atleta sin que se lo repitan
+  [PASA] reutilizó la evidencia previa (no volvió a llamar al investigador) (analista)
+  [PASA] hubo síntesis final

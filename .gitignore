@@ -1,0 +1,17 @@
+# Secretos
+.env
+
+# Entorno virtual y caché
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Memoria persistente generada al correr (se recrea sola)
+data/*.sqlite
+data/*.sqlite-*
+
+# Editor
+.vscode/
