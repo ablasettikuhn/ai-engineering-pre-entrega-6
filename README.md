@@ -185,7 +185,7 @@ python main.py --thread mi-consulta   :: chat por consola con memoria
 
 | Fase | Qué demuestra |
 |---|---|
-| 1 | Supervisor → Investigador → Supervisor → Analista → Supervisor → Sintetizador, con la falla y el reintento de la primera búsqueda, el error de esquema detectado en la línea 11 y la rúbrica aplicada. |
+| 1 | Supervisor → Investigador → Supervisor → Analista → Supervisor → Sintetizador, con la falla y el reintento de la primera búsqueda, el error de esquema detectado en la línea 11 y la rúbrica aplicada. Ver en [Limitaciones](#limitaciones) por qué la respuesta registrada no encontró las fórmulas de monotonía y strain. |
 | 2 | Reinicio real del proceso: el mismo `thread_id` recupera el diálogo, el archivo y los aportes. El supervisor delega solo al Analista (`proyectar_semana` con factor 0.7). |
 | 3 | Con `recursion_limit=4` el turno se corta después del Investigador. El hilo se repara (pendientes `['analista'] → []`) y "Continuá con lo que faltó" se completa sin errores. |
 
@@ -251,6 +251,11 @@ En el notebook, la misma información aparece en tablas.
 
 - El registro de cargas es de ejemplo, y 28 días alcanzan apenas para el ACWR. El EWMA crónico necesita más historia, y la herramienta lo advierte.
 - La biblioteca tiene 8 papers: lo que no esté ahí se responde como "sin evidencia".
+- **El umbral de similitud es estricto para búsquedas por palabras clave.** El umbral de 0.70 se calibró en la Pre-entrega 4 con preguntas completas en español. El Investigador, en cambio, busca con palabras clave cortas en inglés, que dan similitudes más bajas. En la fase 1 los fragmentos recuperados quedaron entre 0.702 y 0.709, y la búsqueda `monotony strain calculation formula foster` quedó toda por debajo del umbral. Por eso la respuesta registrada tiene dos vacíos que no son reales:
+  - Dice que la biblioteca no tiene las fórmulas de monotonía y strain, pero están en Haddad 2017.
+  - Dice que no hay un umbral para el ACWR, pero Rossi 2018 cita que, en jugadores de cricket, un ACWR mayor a 2 se asoció con un riesgo de lesión de 2 a 4 veces mayor.
+
+  El sistema hizo lo que estaba diseñado para hacer: declaró el vacío en vez de completarlo con conocimiento propio. La mejora pendiente es recalibrar el umbral con consultas como las que genera el Investigador, o pedirle que busque con preguntas completas.
 - La calidad de la delegación depende del LLM. Las guardas garantizan que termine, no que cada decisión sea la óptima. Por eso la fase 2 marca como `AVISO`, y no como `FALLA`, si el supervisor vuelve a llamar al Investigador.
 - El modelo es Gemini (capa gratuita). Para cambiar a Claude alcanza con `LLM_PROVIDER=anthropic`, un `LLM_MODEL` de Claude y `pip install langchain-anthropic`.
 
